@@ -8,3 +8,8 @@ CREATE TABLE IF NOT EXISTS movies (
     actor_ids           INTEGER[] NOT NULL DEFAULT '{}',
     fetched_at          TIMESTAMPTZ NOT NULL DEFAULT now()
 );
+
+CREATE TABLE IF NOT EXISTS liked_movies (
+    tmdb_id             INTEGER PRIMARY KEY REFERENCES movies(tmdb_id),
+    added_at            TIMESTAMPTZ NOT NULL DEFAULT now()
+);
