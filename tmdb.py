@@ -39,6 +39,7 @@ def get_movie_details(tmdb_id):
         "tmdb_id":      tmdb_id,
         "title":        data["title"],
         "release_date": data.get("release_date") or None,
+        "overview":     data.get("overview") or None,
         "genre_ids":    [genre["id"] for genre in data["genres"]],
         "director_ids": [person["id"] for person in data["credits"]["crew"] if person["job"] == "Director"],
         "actor_ids":    [person["id"] for person in data["credits"]["cast"][:5]]
