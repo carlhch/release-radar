@@ -1,4 +1,5 @@
 import psycopg
+from psycopg.rows import dict_row
 import os
 from dotenv import load_dotenv
 
@@ -26,8 +27,6 @@ def save_movie(details):
                             details["director_ids"], 
                             details["actor_ids"]))
 
-    connection.close()
-
 def like_movie(tmdb_id):
 
     with get_connection() as connection:
@@ -35,17 +34,14 @@ def like_movie(tmdb_id):
 
             cursor.execute("INSERT INTO liked_movies (tmdb_id) VALUES (%s) ON CONFLICT (tmdb_id) DO NOTHING", (tmdb_id,))
 
-    connection.close()
-
 def get_liked_movies():
     
     with get_connection() as connection:
-        with connection.cursor() as cursor:
+        with connection.cursor(row_factory=dict_row) as cursor:
 
-            cursor.execute("SELECT m.tmdb_id, m.title, m.genre_ids, m.director_ids, m.actor_ids "
-                           "FROM liked_movies 1 JOIN movies m ON m.tmdb_id = 1.tmdb_id")
-            rows = cursor.fetchall()
+            cursor.execute("SELECT m.tmdb_id, m.title, m.genre_ids, m.director_ids, m.actor_ids, m.overview "
+                           "FROM liked_movies lm JOIN movies m ON m.tmdb_id = lm.tmdb_id ORDER BY lm.added_at")
+            return cursor.fetchall()
 
 if __name__ == "__main__":
-    from tmdb import get_movie_details
-    save_movie(get_movie_details(27205))
+    print(get_liked_movies()[0])
