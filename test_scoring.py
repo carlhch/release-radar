@@ -64,4 +64,4 @@ def test_score_weights_matter():
     assert score(director_match, profile) > score(genre_match, profile)
 
 def test_weights_are_as_designed():
-    assert (GENRE_WEIGHT, DIRECTOR_WEIGHT, ACTOR_WEIGHT) == (1.0, 3.0, 1.0)
+    assert (GENRE_WEIGHT, DIRECTOR_WEIGHT, ACTOR_WEIGHT) == (1.0, 3.0, 1.5)
