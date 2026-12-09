@@ -43,5 +43,16 @@ def get_liked_movies():
                            "FROM liked_movies lm JOIN movies m ON m.tmdb_id = lm.tmdb_id ORDER BY lm.added_at")
             return cursor.fetchall()
 
+def save_score(tmdb_id, score):
+
+    with get_connection() as connection:
+        with connection.cursor() as cursor:
+
+            cursor.execute("INSERT INTO upcoming_scores (tmdb_id, score) "
+            "VALUES (%s, %s) "
+            "ON CONFLICT (tmdb_id) DO UPDATE "
+            "SET score = EXCLUDED.score, scored_at = now()",
+            (tmdb_id, score))
+
 if __name__ == "__main__":
     print(get_liked_movies()[0])
