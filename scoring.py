@@ -19,14 +19,12 @@ def share_of(liked_movies, key):
 
     return item_shares
 
-
 def build_profile(liked_movies):
     return {
         "genres": share_of(liked_movies, "genre_ids"), 
         "directors": share_of(liked_movies, "director_ids"), 
         "actors": share_of(liked_movies, "actor_ids")
     }
-
 
 def score(movie, profile):
 
@@ -37,6 +35,12 @@ def score(movie, profile):
     return (genre_part * GENRE_WEIGHT
     + director_part * DIRECTOR_WEIGHT
     + actor_part * ACTOR_WEIGHT)
+
+def select_to_notify(scores, threshold):
+
+    selected = [movie for movie in scores if movie["score"] >= threshold and movie["notified_at"] is None]
+
+    return sorted(selected, key=lambda m: m["score"], reverse=True)
 
 
 if __name__ == "__main__":
